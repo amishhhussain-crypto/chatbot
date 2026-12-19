@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs Search</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="app-title">Docs Search</span>
+    <span class="app-sub" id="headerInfo">loading...</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-section">
+        <div class="chunk-badge" id="chunkBadge">0 chunks</div>
+        <div class="side-meta" id="embedInfo"></div>
+      </div>
+
+      <div class="side-section side-actions">
+        <button id="addDocBtn" class="btn primary" type="button">Add document</button>
+        <input id="fileInput" type="file" accept=".txt,.md,.csv,.log,.pdf,.docx" hidden>
+        <button id="reindexBtn" class="btn" type="button">Reindex</button>
+      </div>
+
+      <div class="side-section side-files">
+        <div class="side-heading">Indexed files</div>
+        <ul id="fileList" class="file-list"></ul>
+      </div>
+    </aside>
+
+    <main class="chat-pane">
+      <div id="chat" class="chat"></div>
+      <form id="chatForm" class="composer">
+        <textarea id="question" rows="2" placeholder="Ask a question about the indexed documents..."></textarea>
+        <button id="sendBtn" class="btn primary" type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

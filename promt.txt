@@ -1,0 +1,8 @@
+Do not ask questions or confirm steps. Create a simple, working local RAG chatbot in ./rag-chat in one shot:
+1. Create requirements.txt with: fastapi, uvicorn, python-dotenv, requests, chromadb, sentence-transformers.
+2. Create data/notes.md with a short sample paragraph.
+3. Create ingest.py: read .txt/.md files in data/, split into 500-char chunks (50 overlap), embed with sentence-transformers (all-MiniLM-L6-v2), save to ChromaDB (./chroma_db).
+4. Create app.py: FastAPI app serving a minimal dark VS Code-style HTML chat page at / (using vanilla JS) and POST /api/chat that queries top 3 chunks from ChromaDB and calls Ollama (http://localhost:11434/api/chat, llama3.2) with fallback to OpenAI-compatible env vars (LLM_BASE_URL, LLM_API_KEY, LLM_MODEL).
+5. Create run.bat: starts uvicorn app:app --host 127.0.0.1 --port 8000 in background and opens http://127.0.0.1:8000.
+6. Run: python -m pip install -r requirements.txt && python ingest.py && start uvicorn app:app --host 127.0.0.1 --port 8000
+Print only the created paths and confirm startup.
